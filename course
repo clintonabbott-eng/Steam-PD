@@ -1,0 +1,386 @@
+import React, { useState, useEffect, useRef } from 'react';
+
+const courseContent = [
+  {
+    title: "Welcome, Educators! 👋",
+    content: (
+      <>
+        <p>We're excited to have you embark on this self-paced journey to explore the power of STEAM in middle and high school education. In approximately <strong>one hour</strong>, you'll gain practical strategies and inspiration to infuse Science, Technology, Engineering, Arts, and Mathematics into your curriculum, fostering creativity and critical thinking in your students.</p>
+        <p><strong>Target Audience:</strong> Middle and High School Educators<br/>
+        <strong>Estimated Time:</strong> 1 Hour</p>
+        <h3 className="text-xl font-semibold mb-2 mt-4">Learning Objectives:</h3>
+        <p>By the end of this module, you will be able to:</p>
+        <ul className="list-disc list-inside ml-4 space-y-1">
+          <li>Define STEAM and differentiate it from STEM.</li>
+          <li>Articulate the benefits of STEAM education for middle and high school students.</li>
+          <li>Identify practical strategies for integrating STEAM into various subject areas.</li>
+          <li>Explore resources and tools to support STEAM initiatives in your classroom.</li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    title: "What is STEAM, and Why Does it Matter? 🧐",
+    content: (
+      <>
+        <p>You're likely familiar with <strong>STEM</strong>, which stands for Science, Technology, Engineering, and Mathematics. STEM education focuses on these four disciplines to equip students with skills for a technology-driven world.</p>
+        <p><strong>STEAM</strong> takes this a crucial step further by intentionally integrating the <strong>Arts</strong>. This isn't just about adding drawing to a science lesson; it's about incorporating:</p>
+        <ul className="list-disc list-inside ml-4 space-y-1">
+          <li><strong>Creative Thinking:</strong> Encouraging imaginative solutions and divergent thought.</li>
+          <li><strong>Design Principles:</strong> Applying aesthetics, form, and function in problem-solving.</li>
+          <li><strong>Communication:</strong> Expressing scientific ideas through visual arts, drama, or music.</li>
+          <li><strong>Critical Analysis:</strong> Interpreting and evaluating information from multiple perspectives.</li> {/* Fixed: Changed </b> to </strong> */}
+        </ul>
+        <h3 className="text-xl font-semibold mb-2 mt-4">Why the "A" is Essential:</h3>
+        <p>The "A" in STEAM recognizes that <strong>creativity and innovation are not separate from, but integral to, scientific and technological advancement.</strong> Think about industrial design, architectural planning, or even the intuitive user interface of a new app – all require artistic vision alongside scientific and engineering principles. STEAM encourages a holistic approach, where students don't just solve problems, but design elegant, user-friendly, and impactful solutions.</p>
+        <div className="mt-6">
+          <h4 className="text-lg font-semibold mb-2">Watch: Introduction to STEAM Education</h4>
+          <div className="relative w-full aspect-video rounded-lg overflow-hidden shadow-lg">
+            <iframe
+              className="absolute top-0 left-0 w-full h-full"
+              src="https://www.youtube.com/embed/tPSwRzqeZZo"
+              title="What is STEAM education ?"
+              frameBorder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+            ></iframe>
+          </div>
+        </div>
+      </>
+    ),
+  },
+  {
+    title: "The Benefits of STEAM for Middle & High School Students 🚀",
+    content: (
+      <>
+        <p>Integrating STEAM at these crucial developmental stages offers numerous advantages:</p>
+        <ol className="list-decimal list-inside ml-4 space-y-1">
+          <li><strong>Engages Diverse Learners:</strong> STEAM projects often appeal to students with varied interests and learning styles, making abstract concepts more tangible and exciting.</li>
+          <li><strong>Develops 21st-Century Skills:</strong>
+            <ul className="list-disc list-inside ml-8 space-y-1">
+              <li><strong>Critical Thinking & Problem-Solving:</strong> Students tackle complex, real-world challenges.</li>
+              <li><strong>Creativity & Innovation:</strong> They're encouraged to think outside the box and generate novel ideas.</li>
+              <li><strong>Collaboration:</strong> Working in teams to bring projects to fruition mirrors real-world workplaces.</li>
+              <li><strong>Communication:</strong> Presenting ideas, justifying designs, and explaining processes.</li>
+            </ul>
+          </li>
+          <li><strong>Fosters Interdisciplinary Connections:</strong> Students see how subjects are interconnected, breaking down traditional classroom silos. This helps them understand the relevance of what they're learning.</li>
+          <li><strong>Prepares for Future Careers:</strong> Many emerging fields require individuals who can bridge scientific understanding with creative problem-solving and design thinking.</li>
+          <li><strong>Builds Resilience & Growth Mindset:</strong> The iterative process of design, prototyping, and testing teaches students to learn from failure and persevere.</li>
+          <li><strong>Increases Engagement and Motivation:</strong> Hands-on, project-based learning is often more stimulating and memorable than traditional lecture-based instruction.</li>
+        </ol>
+        <div className="mt-6">
+          <h4 className="text-lg font-semibold mb-2">Watch: How STEM and STEAM Shape the Future</h4>
+          <div className="relative w-full aspect-video rounded-lg overflow-hidden shadow-lg">
+            <iframe
+              className="absolute top-0 left-0 w-full h-full"
+              src="https://www.youtube.com/embed/-QAhaF60kYM"
+              title="How STEM and STEAM Shape the Future"
+              frameBorder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+            ></iframe>
+          </div>
+        </div>
+      </>
+    ),
+  },
+  {
+    title: "Practical Strategies for Integrating STEAM in Your Classroom 💡",
+    content: (
+      <>
+        <p>Here are some actionable ways to bring STEAM to life across different subjects:</p>
+        <h3 className="text-xl font-semibold mb-2 mt-4">1. Embrace Project-Based Learning (PBL)</h3>
+        <p>PBL is the cornerstone of effective STEAM integration. Instead of learning facts in isolation, students work on open-ended projects that require them to apply knowledge and skills from multiple disciplines.</p>
+        <p className="ml-4 italic"><strong>Example:</strong> In a science class studying ecosystems, students could <strong>design and build a sustainable mini-habitat</strong> (Engineering), research local flora/fauna (Science), use CAD software for their design (Technology), calculate material costs (Math), and create artistic representations or presentations of their findings (Arts).</p>
+        <h3 className="text-xl font-semibold mb-2 mt-4">2. Connect Across Curricula</h3>
+        <p>Look for natural intersections between subjects.</p>
+        <ul className="list-disc list-inside ml-4 space-y-1">
+          <li><strong>Science & Arts:</strong>
+            <ul className="list-disc list-inside ml-8 space-y-1">
+              <li><strong>Biology:</strong> Illustrate cell structures with various artistic mediums, or choreograph a dance representing the water cycle.</li>
+              <li><strong>Physics:</strong> Study sound waves by designing and building musical instruments, or explore light and color through photography.</li>
+            </ul>
+          </li>
+          <li><strong>Math & Arts:</strong> {/* Fixed: Changed </b> to </strong> */}
+            <ul className="list-disc list-inside ml-8 space-y-1">
+              <li><strong>Geometry:</strong> Explore tessellations, fractals, or perspective drawing.</li>
+              <li><strong>Algebra:</strong> Graph artistic designs or use ratios in proportions for sculptures.</li>
+            </ul>
+          </li>
+          <li><strong>Technology & Engineering:</strong> {/* Fixed: Changed </b> to </strong> */}
+            <ul className="list-disc list-inside ml-8 space-y-1">
+              <li><strong>Computer Science:</strong> Design and code a simple game or an app that solves a community problem.</li>
+              <li><strong>Engineering Design:</strong> Use 3D printing to prototype solutions for structural challenges (e.g., bridge design).</li>
+            </ul>
+          </li>
+          <li><strong>Humanities & STEAM:</strong> {/* Fixed: Changed </b> to </strong> */}
+            <ul className="list-disc list-inside ml-8 space-y-1">
+              <li><strong>History:</strong> Design and build models of ancient technologies or create interactive digital timelines.</li>
+              <li><strong>English:</strong> Write narratives about scientific discoveries or create persuasive campaigns for STEM/STEAM initiatives.</li>
+            </ul>
+          </li>
+        </ul>
+        <h3 className="text-xl font-semibold mb-2 mt-4">3. Implement the Design Thinking Process</h3>
+        <p>This iterative problem-solving framework is ideal for STEAM projects:</p>
+        <ol className="list-decimal list-inside ml-4 space-y-1">
+          <li><strong>Empathize:</strong> Understand the user/problem.</li>
+          <li><strong>Define:</strong> Clearly articulate the problem.</li>
+          <li><strong>Ideate:</strong> Brainstorm many possible solutions.</li>
+          <li><strong>Prototype:</strong> Build a rough version of the solution.</li> {/* Fixed: Changed </b> to </strong> */}
+          <li><strong>Test:</strong> Gather feedback and refine the prototype.</li>
+        </ol>
+        <h3 className="text-xl font-semibold mb-2 mt-4">4. Integrate Technology Tools</h3>
+        <p>Leverage free and accessible tools:</p>
+        <ul className="list-disc list-inside ml-4 space-y-1">
+          <li><strong>Coding Platforms:</strong> Scratch, Code.org, Python IDEs.</li>
+          <li><strong>3D Design:</strong> Tinkercad, SketchUp.</li>
+          <li><strong>Data Visualization:</strong> Google Sheets, readily available graphing tools.</li>
+          <li><strong>Digital Arts:</strong> GIMP, Canva, online music sequencers.</li>
+          <li><strong>Microcontrollers:</strong> Arduino, Raspberry Pi (can be simplified for younger students).</li>
+        </ul>
+        <div className="mt-6">
+          <h4 className="text-lg font-semibold mb-2">Watch: Examples of STEAM Projects in Action</h4>
+          <div className="relative w-full aspect-video rounded-lg overflow-hidden shadow-lg">
+            <iframe
+              className="absolute top-0 left-0 w-full h-full"
+              src="https://www.youtube.com/embed/H7LHsL0iB_w"
+              title="STEAM + Project-Based Learning: Real Solutions From Driving Questions"
+              frameBorder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+            ></iframe>
+          </div>
+        </div>
+      </>
+    ),
+  },
+  {
+    title: "Resources and Tools for Your STEAM Classroom 🛠️",
+    content: (
+      <>
+        <p>You don't need a huge budget to start!</p>
+        <h3 className="text-xl font-semibold mb-2 mt-4">Low-Cost & Recycled Materials:</h3>
+        <ul className="list-disc list-inside ml-4 space-y-1">
+          <li>Cardboard, plastic bottles, paper towel rolls</li>
+          <li>Craft sticks, pipe cleaners, string, tape, glue</li>
+          <li>Old electronics (for deconstruction and understanding components)</li>
+        </ul>
+        <h3 className="text-xl font-semibold mb-2 mt-4">Online Resources:</h3>
+        <ul className="list-disc list-inside ml-4 space-y-1">
+          <li><strong>NASA:</strong> Educational resources, activities, and virtual tours.</li>
+          <li><strong>Smithsonian Learning Lab:</strong> Collections, tools to create learning experiences.</li>
+          <li><strong>Exploratorium:</strong> Hands-on science activities.</li>
+          <li><strong>PBS LearningMedia:</strong> Educational videos and interactive lessons.</li>
+          <li><strong>Khan Academy:</strong> Tutorials on various STEM and art topics.</li>
+          <li><strong>Instructables:</strong> Step-by-step guides for making almost anything.</li>
+        </ul>
+        <h3 className="text-xl font-semibold mb-2 mt-4">Community Partnerships:</h3>
+        <ul className="list-disc list-inside ml-4 space-y-1">
+          <li><strong>Local Businesses:</strong> Invite engineers, artists, or tech professionals as guest speakers or mentors.</li>
+          <li><strong>Universities/Colleges:</strong> Explore outreach programs, science fairs, or campus visits.</li>
+          <li><strong>Museums & Science Centers:</strong> Field trips, workshops, or borrowing educational kits.</li>
+          <li><strong>Public Libraries:</strong> Often offer STEAM programs and resources.</li> {/* Fixed: Changed </b> to </strong> */}
+        </ul>
+      </>
+    ),
+  },
+  {
+    title: "Assessing STEAM Learning 📝",
+    content: (
+      <>
+        <p>Assessing STEAM projects goes beyond just the final product. Focus on the <strong>process, collaboration, critical thinking, and creativity</strong> demonstrated by students.</p>
+        <ul className="list-disc list-inside ml-4 space-y-1">
+          <li><strong>Rubrics:</strong> Develop clear rubrics that evaluate:
+            <ul className="list-disc list-inside ml-8 space-y-1">
+              <li>Problem Identification & Research</li>
+              <li>Design Thinking Process (Ideation, Prototyping, Testing)</li>
+              <li>Application of Scientific/Mathematical Principles</li>
+              <li>Creativity & Innovation</li>
+              <li>Collaboration & Communication</li>
+              <li>Reflection & Iteration</li>
+            </ul>
+          </li>
+          <li><strong>Student Portfolios:</strong> Encourage students to document their design process, including sketches, prototypes, failures, and reflections.</li>
+          <li><strong>Presentations/Demonstrations:</strong> Have students present their projects, explain their design choices, and answer questions.</li>
+          <li><strong>Self & Peer Assessment:</strong> Provide opportunities for students to evaluate their own and their peers' contributions based on the rubric criteria.</li>
+          <li><strong>Observations:</strong> Pay attention to student engagement, problem-solving approaches, and teamwork during the project.</li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    title: "Reflection Activity 🤔",
+    content: (
+      <>
+        <p>Take a moment to reflect on what you've learned.</p>
+        <p><strong>Consider this question:</strong> What is one specific STEAM concept or strategy discussed today that you feel you could realistically implement in your classroom next week, and how might you begin?</p>
+        <textarea
+          className="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 mt-4 h-32"
+          placeholder="Type your reflection here..."
+        ></textarea>
+      </>
+    ),
+  },
+  {
+    title: "Conclusion & Certificate 🎓",
+    content: (
+      <>
+        <p>Congratulations on completing this professional development module on integrating STEAM into middle and high school classrooms! We hope you feel more confident and inspired to bring these dynamic, interdisciplinary approaches to your students.</p>
+        <p>By fostering a STEAM mindset, you're not just teaching subjects; you're nurturing future innovators, problem-solvers, and creative thinkers who will shape our world.</p>
+        <p>Thank you for your dedication to your students' success!</p>
+        <div className="mt-8 p-6 bg-gradient-to-r from-blue-100 to-indigo-100 rounded-lg shadow-lg text-center">
+          <h2 className="text-3xl font-bold text-gray-800 mb-4">Certificate of Completion</h2>
+          <p className="text-lg text-gray-700 mb-2">This certifies that</p>
+          <input
+            type="text"
+            id="userName"
+            className="text-2xl font-semibold text-indigo-700 border-b-2 border-indigo-500 focus:outline-none text-center bg-transparent w-3/4 mx-auto py-1"
+            placeholder="Your Name"
+          />
+          <p className="text-lg text-gray-700 mt-4">has successfully completed the professional development module:</p>
+          <p className="text-2xl font-bold text-indigo-800 mt-2">"Igniting Innovation: Integrating STEAM in Middle & High School"</p>
+          <p className="text-md text-gray-600 mt-4">Date: {new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+          <button
+            onClick={() => window.print()}
+            className="mt-8 px-6 py-3 bg-indigo-600 text-white font-semibold rounded-full shadow-md hover:bg-indigo-700 transition-all duration-300 ease-in-out focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+          >
+            Download/Print Certificate
+          </button>
+          <p className="text-sm text-gray-500 mt-4">
+            (Use your browser's print function to save as PDF)
+          </p>
+        </div>
+      </>
+    ),
+  },
+];
+
+function App() {
+  const [currentPageIndex, setCurrentPageIndex] = useState(0);
+  const [isCourseComplete, setIsCourseComplete] = useState(false);
+  const contentRef = useRef(null);
+
+  const totalPages = courseContent.length;
+
+  const goToNextPage = () => {
+    if (currentPageIndex < totalPages - 1) {
+      setCurrentPageIndex(currentPageIndex + 1);
+    } else {
+      setIsCourseComplete(true);
+    }
+  };
+
+  const goToPreviousPage = () => {
+    if (currentPageIndex > 0) {
+      setCurrentPageIndex(currentPageIndex - 1);
+    }
+  };
+
+  useEffect(() => {
+    if (contentRef.current) {
+      contentRef.current.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [currentPageIndex]);
+
+  return (
+    <div className="min-h-screen bg-gray-100 font-sans text-gray-800 flex items-center justify-center p-4">
+      <script src="https://cdn.tailwindcss.com"></script>
+      <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+      <style>
+        {`
+          body { font-family: 'Inter', sans-serif; }
+          /* Custom styles for certificate printing */
+          @media print {
+            body > div:not(.certificate-container) {
+              display: none !important;
+            }
+            .certificate-container {
+              display: block !important;
+              position: fixed;
+              top: 0;
+              left: 0;
+              width: 100%;
+              height: 100%;
+              background-color: white;
+              padding: 2cm; /* Adjust as needed for print margins */
+              box-sizing: border-box;
+            }
+            .certificate-container button,
+            .certificate-container p.text-sm {
+              display: none !important;
+            }
+            .certificate-container input {
+              border-bottom: 2px solid black !important;
+              color: black !important;
+            }
+          }
+        `}
+      </style>
+      <div className="max-w-4xl w-full bg-white rounded-xl shadow-2xl overflow-hidden md:flex">
+        {/* Sidebar for Navigation */}
+        <div className="w-full md:w-1/4 bg-blue-700 text-white p-6 flex flex-col justify-between">
+          <div>
+            <h2 className="text-2xl font-bold mb-6">Course Outline</h2>
+            <ul className="space-y-3">
+              {courseContent.map((section, index) => (
+                <li key={index}>
+                  <button
+                    onClick={() => setCurrentPageIndex(index)}
+                    className={`block w-full text-left p-2 rounded-lg transition-all duration-200 ${
+                      currentPageIndex === index
+                        ? 'bg-blue-600 font-semibold shadow-md'
+                        : 'hover:bg-blue-500'
+                    }`}
+                  >
+                    {index + 1}. {section.title.split(' ')[0]}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="mt-8 text-sm text-blue-200">
+            <p>Page {currentPageIndex + 1} of {totalPages}</p>
+          </div>
+        </div>
+
+        {/* Main Content Area */}
+        <div className="w-full md:w-3/4 p-8 flex flex-col justify-between">
+          <div ref={contentRef} className="flex-grow overflow-y-auto pr-4 custom-scroll" style={{ maxHeight: 'calc(100vh - 200px)' }}>
+            <h1 className="text-3xl font-extrabold text-blue-800 mb-6">{courseContent[currentPageIndex].title}</h1>
+            <div className="prose prose-lg max-w-none text-gray-700 leading-relaxed space-y-4">
+              {courseContent[currentPageIndex].content}
+            </div>
+          </div>
+
+          {/* Navigation Buttons */}
+          <div className="flex justify-between mt-8 pt-4 border-t border-gray-200">
+            <button
+              onClick={goToPreviousPage}
+              disabled={currentPageIndex === 0}
+              className={`px-6 py-2 rounded-full font-semibold transition-all duration-300 ease-in-out ${
+                currentPageIndex === 0
+                  ? 'bg-gray-300 text-gray-500 cursor-not-allowed'
+                  : 'bg-blue-500 hover:bg-blue-600 text-white shadow-md'
+              }`}
+            >
+              Previous
+            </button>
+            <button
+              onClick={goToNextPage}
+              className={`px-6 py-2 rounded-full font-semibold transition-all duration-300 ease-in-out ${
+                isCourseComplete
+                  ? 'bg-green-500 hover:bg-green-600 text-white shadow-md'
+                  : 'bg-blue-500 hover:bg-blue-600 text-white shadow-md'
+              }`}
+            >
+              {currentPageIndex === totalPages - 1 ? 'Finish & Get Certificate' : 'Next'}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default App;
